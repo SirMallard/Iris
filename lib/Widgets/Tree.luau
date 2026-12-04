@@ -12,12 +12,12 @@ const btest = bit32.btest
 
 export type Tree = Types.ParentWidget & {
     arguments: {
-        Label: string,
+        Label: string, --
         Flags: number, -- optional bit flags, using Iris.TreeFlags, default is 0
     },
 
     state: {
-        open: Types.State<boolean>, -- open state
+        expanded: Types.State<boolean>, -- expanded state
     },
 } & Types.Opened & Types.Closed & Types.Hovered
 
@@ -41,26 +41,26 @@ local abstractTree = {
         end),
     },
     GenerateState = function(thisWidget: Tree)
-        if thisWidget.state.open == nil then
-            thisWidget.state.open = Internal._widgetState(thisWidget, "open", btest(TreeFlags.DefaultOpen, thisWidget.arguments.Flags))
+        if thisWidget.state.expanded == nil then
+            thisWidget.state.expanded = Internal._widgetState(thisWidget, "expanded", btest(TreeFlags.DefaultOpen, thisWidget.arguments.Flags))
         end
     end,
     UpdateState = function(thisWidget: Tree)
-        local open = thisWidget.state.open._value
+        local expanded = thisWidget.state.expanded._value
         local Tree = thisWidget.instance :: Frame
         local ChildContainer = thisWidget.childContainer :: Frame
         local Header = Tree.Header :: Frame
         local Button = Header.Button :: TextButton
         local Arrow: ImageLabel = Button.Arrow
 
-        Arrow.ImageContent = (if open then Utility.ICONS.DOWN_POINTING_TRIANGLE else Utility.ICONS.RIGHT_POINTING_TRIANGLE)
+        Arrow.ImageContent = (if expanded then Utility.ICONS.DOWN_POINTING_TRIANGLE else Utility.ICONS.RIGHT_POINTING_TRIANGLE)
 
-        ChildContainer.Visible = open
+        ChildContainer.Visible = expanded
     end,
     ChildAdded = function(thisWidget: Tree, _thisChild: Types.Widget)
         local ChildContainer = thisWidget.childContainer :: Frame
 
-        ChildContainer.Visible = thisWidget.state.open._value
+        ChildContainer.Visible = thisWidget.state.expanded._value
 
         return ChildContainer
     end,
@@ -160,7 +160,7 @@ Internal._widgetConstructor(
                 TextLabel.Parent = Button
 
                 Utility.applyButtonClick(Button, function()
-                    thisWidget.state.open:set(not thisWidget.state.open._value)
+                    thisWidget.state.expanded:set(not thisWidget.state.expanded._value)
                 end)
 
                 thisWidget.childContainer = ChildContainer
@@ -289,7 +289,7 @@ Internal._widgetConstructor(
                 TextLabel.Parent = Button
 
                 Utility.applyButtonClick(Button, function()
-                    thisWidget.state.open:set(not thisWidget.state.open._value)
+                    thisWidget.state.expanded:set(not thisWidget.state.expanded._value)
                 end)
 
                 thisWidget.childContainer = ChildContainer

@@ -40,7 +40,7 @@
 - [X] [Button](#button-irisbutton-smallbutton-irissmallbutton)
 - [X] [Checkbox](#checkbox-irischeckbox)
 - [X] [CheckboxFlags](#checkboxflags-irischeckboxflags)
-- [ ] [RadioButton](#radiobutton-irisradiobutton)
+- [X] [RadioButton](#radiobutton-irisradiobutton)
 - [X] [Image](#image-irisimage)
 - [X] [ImageButton](#imagebutton-irisimagebutton)
 - [ ] [Tree](#tree-iristree-collapsingheader-iriscollapsingheader)

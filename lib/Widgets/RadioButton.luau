@@ -30,8 +30,9 @@ export type RadioButton = Types.Widget & {
     ```lua
     Iris.Text("Select a fruit:")
     local state = Iris.State("")
-    Iris.RadioButton("Apple", "Apple", state)
-    Iris.RadioButton("")
+    Iris.RadioButton("Apple", 0, state)
+    Iris.RadioButton("Banana", 1, state)
+    Iris.RadioButton("Cantaloupe", 2, state)
     ```
 ]=]
 Internal._widgetConstructor(
