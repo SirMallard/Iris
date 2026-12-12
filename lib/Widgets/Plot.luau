@@ -10,7 +10,7 @@ const Types = require("../Types")
 
 export type ProgressBar = Types.Widget & {
     arguments: {
-        Label: string?,
+        Label: string?, --
         Format: string?, -- optional to override with a custom progress such as `29/54`
     },
 
@@ -25,7 +25,7 @@ export type PlotLines = Types.Widget & {
     _tooltip: TextLabel,
 
     arguments: {
-        Label: string,
+        Label: string, --
         Height: number, -- height of the graph
         Min: number, -- minimum value before clipping, default is the minimum value from the values
         Max: number, -- maximum value before clipping, default is the maximum value from the values
@@ -43,7 +43,7 @@ export type PlotHistogram = Types.Widget & {
     _tooltip: TextLabel,
 
     arguments: {
-        Label: string,
+        Label: string, --
         Height: number, -- height of the graph
         Min: number, -- minimum value before clipping, default is the minimum value from the values
         Max: number, -- maximum value before clipping, default is the maximum value from the values
@@ -148,9 +148,9 @@ Internal._widgetConstructor(
         end,
         Update = function(thisWidget: ProgressBar)
             local Progress = thisWidget.instance :: Frame
-            local TextLabel: TextLabel = Progress.TextLabel
-            local Bar = Progress.Bar :: Frame
-            local Value: TextLabel = Bar.Value
+            local TextLabel: TextLabel = (Progress :: any).TextLabel
+            local Bar: Frame = (Progress :: any).Bar
+            local Value: TextLabel = (Bar :: any).Value
 
             if thisWidget.arguments.Format ~= nil and typeof(thisWidget.arguments.Format) == "string" then
                 Value.Text = thisWidget.arguments.Format
@@ -160,9 +160,9 @@ Internal._widgetConstructor(
         end,
         UpdateState = function(thisWidget: ProgressBar)
             local ProgressBar = thisWidget.instance :: Frame
-            local Bar = ProgressBar.Bar :: Frame
-            local Progress: TextLabel = Bar.Progress
-            local Value: TextLabel = Bar.Value
+            local Bar: Frame = (ProgressBar :: any).Bar
+            local Progress: TextLabel = (Bar :: any).Progress
+            local Value: TextLabel = (Bar :: any).Value
 
             local progress = math.clamp(thisWidget.state.progress._value, 0, 1)
             local totalWidth = Bar.AbsoluteSize.X
@@ -213,8 +213,8 @@ end
 
 local function updateLine(thisWidget: PlotLines, silent: true?)
     local PlotLines = thisWidget.instance :: Frame
-    local Background = PlotLines.Background :: Frame
-    local Plot = Background.Plot :: Frame
+    local Background: Frame = (PlotLines :: any).Background
+    local Plot: Frame = (Background :: any).Plot
 
     local mousePosition = Utility.getMouseLocation()
 
@@ -367,16 +367,13 @@ Internal._widgetConstructor(
             if thisWidget.state.values == nil then
                 thisWidget.state.values = Internal._widgetState(thisWidget, "values", { 0, 1 })
             end
-            if thisWidget.state.hovered == nil then
-                thisWidget.state.hovered = Internal._widgetState(thisWidget, "hovered", nil)
-            end
         end,
         Update = function(thisWidget: PlotLines)
             local PlotLines = thisWidget.instance :: Frame
-            local TextLabel: TextLabel = PlotLines.TextLabel
-            local Background = PlotLines.Background :: Frame
-            local Plot = Background.Plot :: Frame
-            local OverlayText: TextLabel = Plot.OverlayText
+            local TextLabel: TextLabel = (PlotLines :: any).TextLabel
+            local Background: Frame = (PlotLines :: any).Background
+            local Plot: Frame = (Background :: any).Plot
+            local OverlayText: TextLabel = (Plot :: any).OverlayText
 
             TextLabel.Text = thisWidget.arguments.Label or "Plot Lines"
             OverlayText.Text = thisWidget.arguments.TextOverlay or ""
@@ -393,8 +390,8 @@ Internal._widgetConstructor(
 
             if thisWidget.state.values._lastChangeTick == Internal._cycleTick then
                 local PlotLines = thisWidget.instance :: Frame
-                local Background = PlotLines.Background :: Frame
-                local Plot = Background.Plot :: Frame
+                local Background: Frame = (PlotLines :: any).Background
+                local Plot: Frame = (Background :: any).Plot
 
                 local values = thisWidget.state.values._value
                 local count = #values - 1
@@ -476,8 +473,8 @@ end
 
 local function updateBlock(thisWidget: PlotHistogram, silent: true?)
     local PlotHistogram = thisWidget.instance :: Frame
-    local Background = PlotHistogram.Background :: Frame
-    local Plot = Background.Plot :: Frame
+    local Background: Frame = (PlotHistogram :: any).Background
+    local Plot: Frame = (Background :: any).Plot
 
     local mousePosition = Utility.getMouseLocation()
 
@@ -622,16 +619,13 @@ Internal._widgetConstructor(
             if thisWidget.state.values == nil then
                 thisWidget.state.values = Internal._widgetState(thisWidget, "values", { 1 })
             end
-            if thisWidget.state.hovered == nil then
-                thisWidget.state.hovered = Internal._widgetState(thisWidget, "hovered", nil)
-            end
         end,
         Update = function(thisWidget: PlotHistogram)
             local PlotLines = thisWidget.instance :: Frame
-            local TextLabel: TextLabel = PlotLines.TextLabel
-            local Background = PlotLines.Background :: Frame
-            local Plot = Background.Plot :: Frame
-            local OverlayText: TextLabel = Plot.OverlayText
+            local TextLabel: TextLabel = (PlotLines :: any).TextLabel
+            local Background: Frame = (PlotLines :: any).Background
+            local Plot: Frame = (Background :: any).Plot
+            local OverlayText: TextLabel = (Plot :: any).OverlayText
 
             TextLabel.Text = thisWidget.arguments.Label or "Plot Histogram"
             OverlayText.Text = thisWidget.arguments.TextOverlay or ""
@@ -648,8 +642,8 @@ Internal._widgetConstructor(
 
             if thisWidget.state.values._lastChangeTick == Internal._cycleTick then
                 local PlotHistogram = thisWidget.instance :: Frame
-                local Background = PlotHistogram.Background :: Frame
-                local Plot = Background.Plot :: Frame
+                local Background: Frame = (PlotHistogram :: any).Background
+                local Plot: Frame = (Background :: any).Plot
 
                 local values = thisWidget.state.values._value
                 local count = #values

@@ -17,14 +17,14 @@ export type Tree = Types.ParentWidget & {
     },
 
     state: {
-        expanded: Types.State<boolean>, -- expanded state
+        open: Types.State<boolean>, -- open or collapsed state
     },
 } & Types.Opened & Types.Closed & Types.Hovered
 
 const TreeFlags = {
     SpanAvailWidth = 1, -- the tree title will fill all horizontal space to the end its parent container
     NoIndent = 2, -- the child widgets will not be indented underneath
-    DefaultOpen = 4, -- initially opens the tree if no state is provided
+    DefaultOpen = 4, -- expands the tree if no state is provided
 }
 
 local abstractTree = {
@@ -33,34 +33,34 @@ local abstractTree = {
     numArguments = 2,
     Arguments = { "Label", "Flags", "open" },
     Events = {
-        ["opened"] = Utility.EVENTS.open,
-        ["closed"] = Utility.EVENTS.close,
+        ["expanded"] = Utility.EVENTS.open,
+        ["collapsed"] = Utility.EVENTS.close,
         ["changed"] = Utility.EVENTS.change("open"),
         ["hovered"] = Utility.EVENTS.hover(function(thisWidget)
             return thisWidget.instance
         end),
     },
     GenerateState = function(thisWidget: Tree)
-        if thisWidget.state.expanded == nil then
-            thisWidget.state.expanded = Internal._widgetState(thisWidget, "expanded", btest(TreeFlags.DefaultOpen, thisWidget.arguments.Flags))
+        if thisWidget.state.open == nil then
+            thisWidget.state.open = Internal._widgetState(thisWidget, "open", btest(TreeFlags.DefaultOpen, thisWidget.arguments.Flags))
         end
     end,
     UpdateState = function(thisWidget: Tree)
-        local expanded = thisWidget.state.expanded._value
+        local open = thisWidget.state.open._value
         local Tree = thisWidget.instance :: Frame
         local ChildContainer = thisWidget.childContainer :: Frame
-        local Header = Tree.Header :: Frame
-        local Button = Header.Button :: TextButton
-        local Arrow: ImageLabel = Button.Arrow
+        local Header: Frame = (Tree :: any).Header
+        local Button: TextButton = (Header :: any).Button
+        local Arrow: ImageLabel = (Button :: any).Arrow
 
-        Arrow.ImageContent = (if expanded then Utility.ICONS.DOWN_POINTING_TRIANGLE else Utility.ICONS.RIGHT_POINTING_TRIANGLE)
+        Arrow.ImageContent = (if open then Utility.ICONS.DOWN_POINTING_TRIANGLE else Utility.ICONS.RIGHT_POINTING_TRIANGLE)
 
-        ChildContainer.Visible = expanded
+        ChildContainer.Visible = open
     end,
     ChildAdded = function(thisWidget: Tree, _thisChild: Types.Widget)
         local ChildContainer = thisWidget.childContainer :: Frame
 
-        ChildContainer.Visible = thisWidget.state.expanded._value
+        ChildContainer.Visible = thisWidget.state.open._value
 
         return ChildContainer
     end,
@@ -160,7 +160,7 @@ Internal._widgetConstructor(
                 TextLabel.Parent = Button
 
                 Utility.applyButtonClick(Button, function()
-                    thisWidget.state.expanded:set(not thisWidget.state.expanded._value)
+                    thisWidget.state.open:set(not thisWidget.state.open._value)
                 end)
 
                 thisWidget.childContainer = ChildContainer
@@ -169,10 +169,10 @@ Internal._widgetConstructor(
             Update = function(thisWidget: Tree)
                 local Tree = thisWidget.instance :: Frame
                 local ChildContainer = thisWidget.childContainer :: Frame
-                local Header = Tree.Header :: Frame
-                local Button = Header.Button :: TextButton
-                local TextLabel: TextLabel = Button.TextLabel
-                local Padding: UIPadding = ChildContainer.UIPadding
+                local Header: Frame = (Tree :: any).Header
+                local Button: TextButton = (Header :: any).Button
+                local TextLabel: TextLabel = (Button :: any).TextLabel
+                local Padding: UIPadding = (ChildContainer :: any).UIPadding
 
                 TextLabel.Text = thisWidget.arguments.Label or "Tree"
                 if btest(TreeFlags.SpanAvailWidth, thisWidget.arguments.Flags) then
@@ -289,7 +289,7 @@ Internal._widgetConstructor(
                 TextLabel.Parent = Button
 
                 Utility.applyButtonClick(Button, function()
-                    thisWidget.state.expanded:set(not thisWidget.state.expanded._value)
+                    thisWidget.state.open:set(not thisWidget.state.open._value)
                 end)
 
                 thisWidget.childContainer = ChildContainer
@@ -297,9 +297,9 @@ Internal._widgetConstructor(
             end,
             Update = function(thisWidget: Tree)
                 local Tree = thisWidget.instance :: Frame
-                local Header = Tree.Header :: Frame
-                local Button = Header.Button :: TextButton
-                local TextLabel: TextLabel = Button.TextLabel
+                local Header: Frame = (Tree :: any).Header
+                local Button: TextButton = (Header :: any).Button
+                local TextLabel: TextLabel = (Button :: any).TextLabel
 
                 TextLabel.Text = thisWidget.arguments.Label or "Collapsing Header"
             end,

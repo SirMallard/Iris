@@ -365,9 +365,9 @@ Internal._widgetConstructor(
         end,
         Update = function(thisWidget: Menu)
             local Menu = thisWidget.instance :: TextButton
-            local TextLabel
+            local TextLabel: GuiObject
             if thisWidget.parentWidget.type == "Menu" then
-                TextLabel = Menu.TextLabel
+                TextLabel = (Menu :: any).TextLabel
             else
                 TextLabel = Menu
             end
@@ -520,8 +520,8 @@ Internal._widgetConstructor(
         end,
         Update = function(thisWidget: MenuItem)
             local MenuItem = thisWidget.instance :: TextButton
-            local TextLabel: TextLabel = MenuItem.TextLabel
-            local Shortcut: TextLabel = MenuItem.Shortcut
+            local TextLabel: TextLabel = (MenuItem :: any).TextLabel
+            local Shortcut: TextLabel = (MenuItem :: any).Shortcut
 
             TextLabel.Text = thisWidget.arguments.Label
             if thisWidget.arguments.KeyCode then
@@ -659,8 +659,8 @@ Internal._widgetConstructor(
         end,
         Update = function(thisWidget: MenuToggle)
             local MenuToggle = thisWidget.instance :: TextButton
-            local TextLabel: TextLabel = MenuToggle.TextLabel
-            local Shortcut: TextLabel = MenuToggle.Shortcut
+            local TextLabel: TextLabel = (MenuToggle :: any).TextLabel
+            local Shortcut: TextLabel = (MenuToggle :: any).Shortcut
 
             TextLabel.Text = thisWidget.arguments.Text
             if thisWidget.arguments.KeyCode then
@@ -673,7 +673,7 @@ Internal._widgetConstructor(
         end,
         UpdateState = function(thisWidget: MenuToggle)
             local MenuItem = thisWidget.instance :: TextButton
-            local Icon: ImageLabel = MenuItem.Icon
+            local Icon: ImageLabel = (MenuItem :: any).Icon
 
             if thisWidget.state.value._value then
                 Icon.ImageTransparency = Internal._config.TextTransparency

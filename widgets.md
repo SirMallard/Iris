@@ -23,10 +23,10 @@
 ## Windows
 - [ ] [Window](#window-iriswindow)
 - [ ] [Tooltip](#tooltip-iristooltip)
-- [ ] [MenuBar](#menubar-irismenubar)
-- [ ] [Menu](#menu-irismenu)
-- [ ] [MenuItem](#menuitem-irismenuitem)
-- [ ] [MenuToggle](#menutoggle-irismenutoggle)
+- [X] [MenuBar](#menubar-irismenubar)
+- [X] [Menu](#menu-irismenu)
+- [X] [MenuItem](#menuitem-irismenuitem)
+- [X] [MenuToggle](#menutoggle-irismenutoggle)
 
 ## Formatting
 - [X] [Separator](#separator-irisseparator)
@@ -43,7 +43,7 @@
 - [X] [RadioButton](#radiobutton-irisradiobutton)
 - [X] [Image](#image-irisimage)
 - [X] [ImageButton](#imagebutton-irisimagebutton)
-- [ ] [Tree](#tree-iristree-collapsingheader-iriscollapsingheader)
+- [X] [Tree](#tree-iristree-collapsingheader-iriscollapsingheader)
 - [ ] [TabBar](#tabbar-iristabbar)
 - [ ] [Tab](#tab-iristab)
 
